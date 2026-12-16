@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta name="description" content="Pembaca dokumen di browser untuk PDF, Word, Excel, PowerPoint, dan file teks." />
+    <title>RuangBaca — Document Reader</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="RuangBaca beranda">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>ruang<span class="brand-light">baca</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="privacy-pill"><span class="privacy-dot"></span> Diproses di perangkatmu</span>
+          <a class="github-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PEMBACA DOKUMEN UNIVERSAL</div>
+          <h1>Semua dokumen,<br /><span>dalam satu ruang.</span></h1>
+          <p class="hero-copy">Buka, baca, cari, dan ekstrak isi dokumen langsung dari browser. File tidak diunggah ke server.</p>
+        </section>
+
+        <section class="workspace" aria-label="Area pembaca dokumen">
+          <div class="sidebar">
+            <div class="sidebar-heading">
+              <div>
+                <p class="section-kicker">PUSTAKA FILE</p>
+                <h2>Dokumenmu</h2>
+              </div>
+              <span id="file-count" class="count-badge">0</span>
+            </div>
+
+            <label class="upload-button" for="file-input">
+              <span class="upload-plus">＋</span>
+              <span>Tambah dokumen</span>
+            </label>
+            <input id="file-input" type="file" multiple hidden accept=".pdf,.docx,.doc,.xlsx,.xls,.pptx,.ppt,.txt,.md,.csv,.html,.htm,.rtf,.odt,.ods,.odp" />
+
+            <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Pilih atau jatuhkan file di sini">
+              <div class="drop-icon" aria-hidden="true">↥</div>
+              <strong>Letakkan file di sini</strong>
+              <span>atau klik untuk memilih</span>
+            </div>
+
+            <div class="list-heading">
+              <span>FILE TERBUKA</span>
+              <button id="clear-files" class="text-button" type="button" disabled>Hapus semua</button>
+            </div>
+            <div id="file-list" class="file-list">
+              <div class="empty-list">Belum ada dokumen.<br />Tambahkan file untuk mulai membaca.</div>
+            </div>
+
+            <div class="supported-box">
+              <div class="supported-title"><span class="supported-check">✓</span> Format yang didukung</div>
+              <div class="format-tags">
+                <span>PDF</span><span>DOCX</span><span>XLSX</span><span>XLS</span><span>PPTX</span><span>TXT</span><span>CSV</span><span>ODT</span>
+              </div>
+              <p>File Word lama (.doc) dan PowerPoint lama (.ppt) belum didukung langsung. Simpan ulang ke format modern terlebih dahulu. Excel (.xls) dapat dicoba, tetapi format .xlsx lebih disarankan.</p>
+            </div>
+          </div>
+
+          <div class="reader-panel">
+            <div id="welcome-view" class="welcome-view">
+              <div class="welcome-art" aria-hidden="true">
+                <div class="art-sheet sheet-back"></div>
+                <div class="art-sheet sheet-mid"></div>
+                <div class="art-sheet sheet-front">
+                  <div class="art-fold"></div>
+                  <div class="art-line art-line-long"></div>
+                  <div class="art-line"></div>
+                  <div class="art-line art-line-short"></div>
+                  <div class="art-highlight"></div>
+                  <div class="art-line"></div>
+                  <div class="art-line art-line-short"></div>
+                </div>
+                <div class="art-spark spark-one">✳</div>
+                <div class="art-spark spark-two">✦</div>
+              </div>
+              <p class="section-kicker">SIAP MEMBANTU</p>
+              <h2>Mulai dengan satu dokumen.</h2>
+              <p class="welcome-copy">Pilih file dari perangkatmu atau seret ke area sebelah kiri. Isi dokumen akan tampil di sini.</p>
+              <label for="file-input" class="welcome-cta">Pilih dokumen <span>→</span></label>
+              <div class="welcome-footnote"><span>⌁</span> Privat. File tetap berada di perangkatmu.</div>
+            </div>
+
+            <div id="reader-view" class="reader-view" hidden>
+              <div class="document-toolbar">
+                <div class="document-heading">
+                  <span id="active-file-icon" class="doc-icon doc-pdf">PDF</span>
+                  <div class="document-title-wrap">
+                    <h2 id="active-file-name">Nama dokumen</h2>
+                    <p id="active-file-meta">Sedang dibaca</p>
+                  </div>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="download-text" class="tool-button" type="button" title="Unduh teks">↓ <span>Unduh teks</span></button>
+                  <button id="download-markdown" class="tool-button secondary-tool" type="button" title="Unduh Markdown">MD</button>
+                </div>
+              </div>
+              <div class="reader-tools">
+                <label class="search-box">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="search-input" type="search" placeholder="Cari kata di dokumen..." autocomplete="off" />
+                  <kbd>Ctrl K</kbd>
+                </label>
+                <span id="search-status" class="search-status"></span>
+              </div>
+              <div id="document-content" class="document-content" tabindex="0" aria-label="Isi dokumen"></div>
+              <div class="reader-footer">
+                <span id="content-stats">0 karakter</span>
+                <span>RuangBaca <i>·</i> Pembaca dokumen lokal</span>
+              </div>
+            </div>
+
+            <div id="loading-view" class="loading-view" hidden>
+              <div class="loader"></div>
+              <strong id="loading-title">Membaca dokumen...</strong>
+              <span id="loading-subtitle">Sedang mengekstrak isi file.</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>© 2026 RuangBaca</span>
+          <span>Dibuat untuk membaca lebih nyaman.</span>
+        </footer>
+      </main>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
